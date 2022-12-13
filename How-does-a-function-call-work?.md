@@ -63,6 +63,7 @@ the object returned from `LocateBlahBlah()` as if it *is* this implementation of
 We've been a bit sloppy with the way we described the kernel interactions.  Lets zoom in on the `Dispatch` call because
 all the kernel interactions work the same way:
 ```mermaid
+%%{init: { "sequence": { "wrap": true} }}%%
 sequenceDiagram
     participant your_service
     participant generated_code
