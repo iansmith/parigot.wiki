@@ -31,7 +31,8 @@ A few key things to note about this seemingly simple diagram:
 * The section in purple above would be considered an "inside" interaction because it is communication _between_ two
 parigot services (my_program and Edge_Translator).
 * The section in light blue above would be considered an "outside" interaction because it is communication between
-services (or "programs" or "servers" or whatever) that is outside the domain of parigot.
+the services (or "programs" or "servers" or whatever) Edge_Translator and Redis_Server and these are outside the domain
+of parigot.
 * The Edge_Translator is _both_ inside and outside of parigot&mdash;it is on the "edge".
 * Although it is described as "outside" from the standpoint of parigot and indeed my_program, it is highly unlikely
 that a Redis server would be deployed in a way that would expose it to the public internet.  It would still be 
@@ -40,7 +41,7 @@ that a Redis server would be deployed in a way that would expose it to the publi
 ## Writing an Edge Translator
 
 The process of writing an Edge Translator follows directly from the diagram above.  On one "side" you speak the
-parigot protocol and on the other "side" the reds protocol.  Here is a _very_ simplified example of how this might
+parigot protocol and on the other "side" the Redis protocol.  Here is a _very_ simplified example of how this might
 work, starting with the protobuf definitions of the data and function calls on the parigot side.
 
 `pb/redis.proto` (the data description)
@@ -120,14 +121,14 @@ func (m *myRedisServer) Set(pctx lib.Pctx, inProto proto.Message) error {
 
 func (m *myRedisServer) Get(pctx lib.Pctx, inProto proto.Message) error {
 	req := inProto.(*pb.KeyGetRequest) // xxx this needs to be fixed, this should be the type of inProto
-        st:=m.client.Set(context.Background(), req.Key, req.Value, req.Duration)
+        st:=m.client.Set(context.Background(), req.Key)
         // should check for error here by looking at the statusCommand returned (st)
-	return nil
+	return nil // really should use the StatusCommand st and Result() method
 }
 
 ```
 
-This example, although simplified, should make it clear what is necessary to build the edge translation.  In summary,
+This example, although simplified, should make it clear what is necessary to build the Edge Translation.  In summary,
 use the parigot machinery for code generation to implement the "redis service" in terms of the redis client created 
 in `Ready()`.
 
@@ -165,13 +166,13 @@ or minimal translation will be necessary to have a browser speak HTTP 3 with a p
 most major browsers support HTTP 3 although it may require a user to enable it in settings.  It is estimated that 
 about 7% of the world's HTTP traffic is already using HTTP 3.
 
-### Open API (or similar)
+## Automatic Generation (Open API or similar)
 
-The calls made by clients (web browsers) would work identically to the diagram above, with one exception.  Because 
-Open API is defined as a grammar or "spec" rather than by some existing protocol, like Redis, it would be quite easy
-to build a generator that can take _any_ Open API-based yaml file and generate the Edge Translator and `.proto` files
-that are necessary.  This would mean that any changes to the open api yaml file would be immediately reflected in the
-code needed to make it "appear" that the remote web browser is speaking the parigot protocol.
+The calls made by clients (web browsers) to an Open API based service would work identically to the diagram above, 
+with one exception.  Because  Open API is defined as a grammar or "specification" rather than by some existing protocol, 
+as Redis is, it would be quite easy to build a generator that can take _any_ Open API-based yaml file and generate 
+the Edge Translator and `.proto` files that are necessary.  This would mean that any changes to the open api yaml file would be immediately reflected in the code needed to make it "appear" that the remote web browser is speaking the 
+parigot protocol.
 
 ## A word of warning (databases)
 
