@@ -31,6 +31,7 @@ being some particular arrangement.
 Here is an improved version of the previous diagram:
 
 ```mermaid
+%%{init: { "sequence": { "wrap": true} }}%%
 sequenceDiagram
     participant your_service
     participant parigot_kernel
