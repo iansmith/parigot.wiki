@@ -34,4 +34,8 @@ This multi-language issue means that the protocol used to talk to Locate() insid
 
 ## WASI
 
-There are some folks working on something called [WASI](https://wasi.dev) that gives you access to the usual unix functions like Open(), Read(), Write(), etc and has file descriptors, probably unix sockets, and the like.  They are implementing a standard "container" to provide these usual unix features.  It was a conscious decision to start out not supporting WASI so the model of parigot would be clean... **Everything is a service**.  This doesn't mean that later, it might not be interesting to have a "service" that provided parigot if you really really want it, but for now I'm trying to something that will differentiate my platform.
+There are some folks working on something called [WASI](https://wasi.dev) that gives you access to the usual unix functions like Open(), Read(), Write(), etc and has file descriptors, probably unix sockets, and the like.  They are implementing a standard "container" to provide these usual unix features.  It was a conscious decision to start out not supporting WASI so the model of parigot would be clean...
+
+> **Everything is a service**.  
+
+This doesn't mean that later, it might not be interesting to have a "service" that provided parigot if you really really want it, but for now I'm trying to something that will differentiate my platform.
