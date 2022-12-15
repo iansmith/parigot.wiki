@@ -21,7 +21,7 @@ the user program **stops** and control is transferred to [`rt.syscall.Locate`](h
 which is part of the kernel.  This function
 (and all the others you see being "wrapped" in the 
 [func.go file](https://github.com/iansmith/parigot/blob/master/sys/atlanta.base/func.go)) are implemented in go and _must 
-be compiled for the machine that is running the wasmtime virtual machine.  So, if you rent an AMD64/Linux server from
+be compiled for the machine that is running the wasmtime virtual machine_.  So, if you rent an AMD64/Linux server from
 Amazon AWS or Microsoft Azure, you'll need to make sure that you build everything that is part of parigot as a _normal, 
 local_ binary for an X86 box running Linux.  
 
