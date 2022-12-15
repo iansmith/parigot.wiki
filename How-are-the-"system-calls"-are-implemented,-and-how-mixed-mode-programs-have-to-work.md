@@ -15,14 +15,14 @@ see that the name that is visible inside WASM is `go.parigot.locate_` and that t
 is provided by **parigot** via [`rt.syscall.Locate`](https://github.com/iansmith/parigot/blob/master/sys/atlanta.base/syscallrw.go#L81).  
 
 It is critical that you understand the distinction between "module code" which is a user service (or "program") that has
-been compiled to WASM.  From within that program the function `go.parigot.locate_` is visible but when it is called
-the user program **stops** and control is transferred to `rt.syscall.Locate`(https://github.com/iansmith/parigot/blob/master/sys/atlanta.base/syscallrw.go#L81)
+been compiled to WASM and the code that is part of parigot itself, which is _not_ in WASM.  From within any program
+in "WASM world" the function `go.parigot.locate_` is visible but when it is called
+the user program **stops** and control is transferred to [`rt.syscall.Locate`](https://github.com/iansmith/parigot/blob/master/sys/atlanta.base/syscallrw.go#L81)
 which is part of the kernel.  This function
 (and all the others you see being "wrapped" in the 
-[func.go file](https://github.com/iansmith/parigot/blob/master/sys/atlanta.base/func.go) are implemented in go and _must 
-be compiled
-for the machine that is running the wasmtime virtual machine.  So, if you rent an AMD64/Linux server from Amazon 
-AWS or Microsoft Azure, you'll need to make sure that you build everything that is part of parigot as a _normal, 
+[func.go file](https://github.com/iansmith/parigot/blob/master/sys/atlanta.base/func.go)) are implemented in go and _must 
+be compiled for the machine that is running the wasmtime virtual machine.  So, if you rent an AMD64/Linux server from
+Amazon AWS or Microsoft Azure, you'll need to make sure that you build everything that is part of parigot as a _normal, 
 local_ binary for an X86 box running Linux.  
 
 The code that is "user code" is what is compiled to WASM with whatever compiler or interpreter the user chooses to use.
@@ -37,8 +37,8 @@ These calls are generally not something that a user program would call directly 
 code.
 * If you want to run interpreted code on **parigot** (and WASM more broadly), the simplest way is to compile _the interpreter as well as the user services_ to WASM.  This is the approach used by [pyodide](https://pyodide.org/en/stable/).  
 Another approach is the [WASI](https://github.com/singlestore-labs/python-wasi) approach, which runs each request as
-a separate instantiation of a program&mdash;an approach that doesn't see as conducive to building micro services since the
-program starts and runs to completion on each incoming request.
+a separate instantiation of a python program&mdash;an approach that doesn't seem as conducive to building micro 
+services, since the program starts and runs to completion on each incoming request.
 
 ## Mixed Mode Programs
 
@@ -51,7 +51,7 @@ that is compiled to WASM and accepts RPC requests based on [its .proto file](htt
 log service perhaps printed the log messages to the terminal?  However, that's not what it does, it creates a window
 on your local workstation... which can't possibly be accessed from WASM!  So the log viewer is partly implemented in
 _go compiled for the local machine for the window system code_ and partly implemented in WASM.  
-The WASM portion being the "normal **parigot** service" part...
+The WASM portion being the "normal **parigot** service" interface.
 
 So how does the program get data it receives through its `Log()` method into a window that is on your local screen? 
 Exactly the same way as we implemented system calls!  There is a special go function exposed from the "local binary"
