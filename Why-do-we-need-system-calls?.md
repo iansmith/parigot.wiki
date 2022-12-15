@@ -1,4 +1,5 @@
 > TL;DR The system functions give a way for the WASM code to call stuff outside of the WASM world, located into the runner program. 
+
 Let's think about access to a disk file.  
 
 Your program is called "foo" and it is compiled to WASM.  How should it access a disk file called "bar"?  In the WASM world where foo is running, there is no `os.Open("bar")` golang call because there is no "operating system" for os.Open() to talk to! In fact, if you tried to use that right now, it would probably compile ok, but it would crash when it tried to use that function at run-time.  So, parigot has to provide _some way_ for this to work.  
