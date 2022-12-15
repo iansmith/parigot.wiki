@@ -30,7 +30,7 @@ Because we "inject" these extra functions like `go.parigot.locate_` into the uni
 the user program, but they are implementing special and hidden-from-user-code functionality, we call these functions 
 system calls.
 
-A couple of other notes about [func.go]((https://github.com/iansmith/parigot/blob/master/sys/atlanta.base/func.go):
+A couple of other notes about [func.go](https://github.com/iansmith/parigot/blob/master/sys/atlanta.base/func.go):
 * All the functions that are suffixed with an underscore such `go.parigot.locate_` are what we call system calls.
 These calls are generally not something that a user program would call directly because the generated code (via the
 **parigot** plugin for `protoc`) wraps these calls in something that is more type-safe and easier to use for the user level
